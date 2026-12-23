@@ -1,0 +1,12 @@
+﻿{
+  "name": "vortex-tcg",
+  "private": true,
+  "scripts": {
+    "test": "node tests/boosters.cjs && node tests/check.cjs && node tests/extended.cjs && node tests/images.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "prettier": "3.5.3"
+  }
+}
+

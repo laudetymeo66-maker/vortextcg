@@ -1,0 +1,9 @@
+﻿const fs=require('fs')
+function edit(path,fn){fs.writeFileSync(path,fn(fs.readFileSync(path,'utf8')))}
+edit('index.html',s=>s.replace('</head>','<link rel="stylesheet" href="components/arena.css"></head>').replace('<script src="script.js">','<script src="components/boosters.js"></script><script src="script.js">'))
+edit('components/cards.js',s=>s.split('function pack()')[0].replace('class="card e','class="card v${c.variant||0} e').replace('${id}<span>','${id} · ${styles[c.variant||0]}<span>'))
+edit('pages/views.js',s=>s.replace(/function home\(\)[\s\S]*?function select/,'function select').replace('"Séries"','"Boosters"').replace('range(0, 300)','range(0,cards.length)').replace('" / 300</p>"','" / "+cards.length+"</p>"').replace('range(i * 50, 50)','bySport[i].map(c=>c.i)').replace('Crédits des 300 cartes','Crédits des 300 sportifs').replace('>${c.name}</option>','>${c.name} · ${editions[c.ed]}</option>'))
+edit('script.js',s=>s.replace('const list = selection()','const list = shown').replace('Série ${pad(series + 1)}','${sports[sport]}').replace('step = 0;','shown=surprise?discover(sport):selection();step = 0;').replace('if (a === "sport") {','if(["menu","mode","rates"].includes(a))return boosterAction(a,i); if (a === "sport") {if(modal.open)modal.close();').replace('cards\r\n          .map','originals\n          .map').replace(/cards\s+\.map\(\s+\(c\) =>\s+"<h3>"/,'originals.map((c)=>"<h3>"').replace('" / 300"','" / "+cards.length').replace('cancelAnimationFrame(frame);','cancelAnimationFrame(frame);main.classList.toggle("landing",!page);'))
+edit('tests/check.cjs',s=>s.replace('count(), 300','count(), 1020').replace('fill("#query", "mbappe")','fill("#query", "mbappe")').replace(/("mbappe"\);\s+assert.equal.*count\(\), )1/,'$14'))
+edit('tests/extended.cjs',s=>s.replace('await action("sport", 5);','await action("mode",0);await action("sport", 5);').replace('await action("detail", 2);','await action("detail", 2);'))
+
